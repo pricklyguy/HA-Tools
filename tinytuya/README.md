@@ -30,7 +30,7 @@ TinyTuya Utility is focused on obtaining the Tuya cloud/device information neede
 
 Tuya Local maintains device configuration files that map Tuya data points (DPs) to Home Assistant entities. Recent releases include continued protocol 3.4/3.5 support and local device discovery improvements. This utility is not affiliated with or endorsed by the Tuya Local project; the integration is listed here simply because it is a useful companion to the TinyTuya workflow.
 
-urlTuya Local — make-all/tuya-localhttps://github.com/make-all/tuya-local
+[Tuya Local — make-all/tuya-local](https://github.com/make-all/tuya-local)
 
 ## Start the wizard
 
