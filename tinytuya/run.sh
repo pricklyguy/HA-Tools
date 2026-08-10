@@ -18,12 +18,12 @@ sleep 1
 
 # ttyd provides the interactive browser terminal used to run the wizard.
 # Bind only to localhost because nginx is the only intended HTTP entry point.
+# Authentication is supplied by Home Assistant Ingress.
 ttyd \
   --interface 127.0.0.1 \
   --port 7681 \
   --writable \
   --cwd /data \
-  --check-origin \
   /bin/bash &
 TTYD_PID=$!
 
