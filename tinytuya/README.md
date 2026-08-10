@@ -24,6 +24,14 @@ The v1.0 release has been tested successfully on Home Assistant OS:
 - Local LAN polling
 - Browser terminal through Home Assistant Ingress
 
+## Recommended companion: Tuya Local
+
+TinyTuya Utility is focused on obtaining the Tuya cloud/device information needed for local control. Once that information is available, the **Tuya Local** Home Assistant integration can be used as the local-control side of the workflow.
+
+Tuya Local maintains device configuration files that map Tuya data points (DPs) to Home Assistant entities. Recent releases include continued protocol 3.4/3.5 support and local device discovery improvements. This utility is not affiliated with or endorsed by the Tuya Local project; the integration is listed here simply because it is a useful companion to the TinyTuya workflow.
+
+urlTuya Local — make-all/tuya-localhttps://github.com/make-all/tuya-local
+
 ## Start the wizard
 
 After installing and starting the app, click **Open Web UI**.
@@ -49,7 +57,7 @@ For remote client setup:
 5. Run `python -m tinytuya wizard`.
 6. Enter the client's Tuya IoT credentials when prompted.
 7. Verify that TinyTuya can retrieve the expected cloud data and discover/poll the Tuya devices on the local LAN.
-8. Use the resulting local device information for the intended Home Assistant integration.
+8. Use the resulting local device information when configuring the intended Home Assistant integration, such as Tuya Local.
 9. Stop the app when finished.
 10. Remove the app when it is no longer needed.
 
