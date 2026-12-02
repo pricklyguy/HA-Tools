@@ -59,16 +59,18 @@ def show(keys=False):
     if not devices:
         print("No saved devices. Run a scan or wizard first.")
     for identity, d in devices.items():
-        print(f"{d.get('name', '')} | ID: {identity} | IP: {d.get('ip', '?')} | Protocol: {d.get('version', '?')} | Product: {d.get('product_id') or d.get('productKey') or '?'}")
+        print(f"{d.get('name') or 'Unknown Device'} | ID: {identity} | IP: {d.get('ip', '?')} | Protocol: {d.get('ver') or d.get('version') or '?'} | Product: {d.get('product_id') or d.get('productKey') or '?'}")
         if keys:
             print("  Local key:", d.get("key") or d.get("local_key") or "(not available)")
 
 def main():
     os.chdir(DATA)
     os.umask(0o077)
+    build = Path("/etc/tinytuya-build").read_text().splitlines()[0]
+    indicator = " [DEV]" if "-dev" in build else ""
     while True:
         try:
-            print("""\n=== Prickly Guy HA Tools | TinyTuya Utility ===
+            print(f"""\n=== Prickly Guy HA Tools | {build}{indicator} ===
 1. Scan local network (no developer account)
 2. Cloud wizard (developer API key and secret required)
 3. View saved devices (without keys)
@@ -80,6 +82,7 @@ def main():
 0. Exit""")
             choice = input("Selection: ").strip()
             if choice == "1":
+                print("No developer account required. Discovers IDs, IPs, product IDs and protocol versions where advertised. Unknown local keys cannot be recovered by scanning.")
                 command("scan")
             elif choice == "2":
                 print(HELP)
