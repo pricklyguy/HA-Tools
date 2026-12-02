@@ -21,7 +21,8 @@ RUN \
 
 COPY run.sh /run.sh
 COPY menu.py /opt/tinytuya/menu.py
-RUN printf 'TinyTuya Utility %s\\nArchitecture: %s\\nBuilt at: %s\\n' "$BUILD_VERSION" "$BUILD_ARCH" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > /etc/tinytuya-build \
+RUN printf 'TinyTuya Utility %s\nArchitecture: %s\nBuilt at: %s\n' "$BUILD_VERSION" "$BUILD_ARCH" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > /etc/tinytuya-build \
+  && printf 'Menu source checksum: ' >> /etc/tinytuya-build \
   && sha256sum /opt/tinytuya/menu.py >> /etc/tinytuya-build
 COPY nginx.conf /etc/nginx/http.d/default.conf
 
