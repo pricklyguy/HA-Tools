@@ -1,70 +1,47 @@
 # TinyTuya Utility
 
-Run the TinyTuya setup wizard directly from a Home Assistant OS installation.
+Discover Tuya devices and retrieve local keys from Home Assistant OS, without a separate computer.
 
-This app is intended as a temporary remote-support tool. It provides an authenticated browser terminal through Home Assistant Ingress, with TinyTuya preinstalled.
+## Quick start
 
-## What it does
+1. In Home Assistant, go to Settings > Apps > App Store > Repositories.
+2. Add https://github.com/pricklyguy/HA-Tools
+3. Install TinyTuya Utility, start it, and open Web UI.
+4. Choose **1. Scan local network** to find device IDs, IP addresses, product IDs where available, and protocol versions. No account required.
+5. Choose **2. Cloud wizard** only if you need cloud device information or local keys and have developer credentials.
+6. Stop the app when finished.
 
-- Runs TinyTuya 1.20.0.
-- Supports Home Assistant OS `amd64` and `aarch64` systems.
-- Uses host networking so TinyTuya can see Tuya devices on the local LAN when performing local discovery/polling.
-- Stores TinyTuya output in the app's persistent `/data` directory.
-- Exposes the terminal only through Home Assistant Ingress; no direct host port is published.
-- Uses manual startup so it does not run continuously on client systems unless intentionally started.
+The menu also offers saved devices, saved keys (confirmation required), help, cleanup, advanced terminal, and build information.
 
-## Tested
+## Which setup do I need?
 
-The v1.0 release has been tested successfully on Home Assistant OS:
-
-- Python 3.14.5
-- TinyTuya 1.20.0
-- Tuya Cloud authentication/data retrieval
-- Local LAN discovery
-- Local LAN polling
-- Browser terminal through Home Assistant Ingress
+- LAN discovery: no account. Does not recover unknown local keys.
+- Tuya Local cloud-assisted setup: Smart Life or Tuya app user code and QR login. No developer account.
+- TinyTuya cloud wizard: authorized Tuya developer project, Access ID, Access Secret and region. Not your Smart Life email/password.
 
 ## Recommended companion: Tuya Local
 
-TinyTuya Utility is focused on obtaining the Tuya cloud/device information needed for local control. Once that information is available, the **Tuya Local** Home Assistant integration can be used as the local-control side of the workflow.
+[Tuya Local](https://github.com/make-all/tuya-local) supports cloud-assisted and manual setup. For cloud-assisted setup, find the User Code in the phone app under Settings > Account and Security, enter it in Tuya Local, and scan the login QR code. For manual setup supply device ID, IP/hostname and local key; try auto protocol selection. Supported device profiles map datapoints to entities. This utility is independent of Tuya Local.
 
-Tuya Local maintains device configuration files that map Tuya data points (DPs) to Home Assistant entities. Recent releases include continued protocol 3.4/3.5 support and local device discovery improvements. This utility is not affiliated with or endorsed by the Tuya Local project; the integration is listed here simply because it is a useful companion to the TinyTuya workflow.
+## Developer credentials for the wizard
 
-[Tuya Local — make-all/tuya-local](https://github.com/make-all/tuya-local)
+Visit [Tuya Developer Platform](https://iot.tuya.com/). Create a cloud project in the matching data center, link the owner's Smart Life account via the project Devices section and QR code, and authorize IoT Core and Authorization services. In Project Overview locate Access ID (API key) and Access Secret (API secret). Supply those and the matching region when prompted; use a sample device ID or enter scan when requested. Portal labels and subscription requirements can change: see [upstream wizard instructions](https://github.com/jasonacox/tinytuya#setup-wizard---getting-local-keys).
 
-## Start the wizard
-
-After installing and starting the app, click **Open Web UI**.
-
-At the terminal prompt run:
+## Advanced commands
 
 ```bash
+python -m tinytuya scan
+python -m tinytuya scan 50
 python -m tinytuya wizard
+python -m tinytuya version
 ```
 
-The wizard will prompt for the Tuya IoT credentials and walk through retrieving cloud and local device information.
+## Storage and security
 
-The resulting TinyTuya files are stored in `/data` and survive an app restart.
+The app uses host networking for discovery and restricts the browser terminal to HA Ingress. It starts manually. Supported architectures: amd64 and aarch64. Silent devices or isolated VLANs may not appear in scans.
 
-## Client workflow
+Working files in /data include tinytuya.json, devices.json, snapshot.json and tuya-raw.json. They may contain credentials and keys. The cleanup menu removes these named files after confirmation, not existing backups or terminal scrollback. Do not publish them. Stop or uninstall the app when finished. Export necessary information securely before uninstalling.
 
-For remote client setup:
+## Testing status
 
-1. Connect to the client's Home Assistant through Tailscale or another supported remote-access method.
-2. Add the Prickly Guy HA Tools repository to the Home Assistant App Store.
-3. Install **TinyTuya Utility**.
-4. Start the app and click **Open Web UI**.
-5. Run `python -m tinytuya wizard`.
-6. Enter the client's Tuya IoT credentials when prompted.
-7. Verify that TinyTuya can retrieve the expected cloud data and discover/poll the Tuya devices on the local LAN.
-8. Use the resulting local device information when configuring the intended Home Assistant integration, such as Tuya Local.
-9. Stop the app when finished.
-10. Remove the app when it is no longer needed.
-
-## Security / cleanup
-
-This app uses host networking because local Tuya discovery and polling require LAN access. Home Assistant therefore treats this app as having broader network access than a normal isolated app.
-
-Treat all TinyTuya credential and device files as sensitive. In particular, do not publish or commit files containing Tuya API secrets or local device keys.
-
-Before removing the app, copy only the required device information to the intended integration. For a client installation, stopping and removing the app after setup is recommended.
+1.0.1 was tested on HA OS with TinyTuya 1.20.0, including cloud retrieval and LAN polling. Version 1.1.0 uses TinyTuya 1.21.2. DEV.1 and DEV.2 passed AMD64 HA OS acceptance testing on December 2, 2026, including Ingress, LAN discovery, saved-device display, wizard launch, help, cleanup confirmation and advanced terminal. Actual cloud key retrieval and ARM64 runtime testing were not repeated for 1.1.0. See About for running versions and source checksums. Supervisor local builds may not expose Git metadata; unavailable Git identifiers are not guessed.

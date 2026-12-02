@@ -24,7 +24,7 @@ ttyd \
   --port 7681 \
   --writable \
   --cwd /data \
-  /bin/bash &
+  /usr/bin/python3 /opt/tinytuya/menu.py &
 TTYD_PID=$!
 
 cleanup() {
