@@ -1,8 +1,8 @@
 name: TinyTuya Utility
 description: >-
-  A temporary, browser-based TinyTuya environment for running the TinyTuya
-  wizard and retrieving Tuya local device keys directly from Home Assistant OS.
-version: 1.1.0
+  Guided LAN discovery and optional cloud local-key retrieval directly from
+  Home Assistant OS.
+version: 1.1.0-dev.1
 slug: tinytuya_utility
 url: https://github.com/pricklyguy/HA-Tools/tree/main/tinytuya
 stage: experimental
