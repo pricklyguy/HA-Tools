@@ -2,7 +2,7 @@ name: TinyTuya Utility
 description: >-
   Guided LAN discovery and optional cloud local-key retrieval directly from
   Home Assistant OS.
-version: 1.1.0-dev.1
+version: 1.1.0-dev.2
 slug: tinytuya_utility
 url: https://github.com/pricklyguy/HA-Tools/tree/main/tinytuya
 stage: experimental
