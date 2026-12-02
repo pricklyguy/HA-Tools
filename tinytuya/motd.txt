@@ -1,0 +1,10 @@
+
+TinyTuya Utility
+
+  python -m tinytuya scan     No account needed. Shows IP, device ID,
+                              product ID and protocol version.
+  python -m tinytuya wizard   Needs a Tuya developer project (API key
+                              and secret from platform.tuya.com).
+                              Retrieves local keys. A Tuya / Smart Life
+                              app login will not work here.
+

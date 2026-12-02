@@ -16,10 +16,11 @@ RUN \
     python3 \
     py3-pip \
     ttyd \
-  && python3 -m pip install --no-cache-dir --break-system-packages tinytuya==1.20.0 \
+  && python3 -m pip install --no-cache-dir --break-system-packages tinytuya==1.21.2 \
   && ln -sf /usr/bin/python3 /usr/bin/python
 
 COPY run.sh /run.sh
+COPY motd.txt /etc/tinytuya-motd
 COPY nginx.conf /etc/nginx/http.d/default.conf
 
 RUN chmod +x /run.sh \

@@ -24,7 +24,7 @@ ttyd \
   --port 7681 \
   --writable \
   --cwd /data \
-  /bin/bash &
+  /bin/bash -c 'cat /etc/tinytuya-motd; exec /bin/bash' &
 TTYD_PID=$!
 
 cleanup() {

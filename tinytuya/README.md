@@ -6,7 +6,7 @@ This app is intended as a temporary remote-support tool. It provides an authenti
 
 ## What it does
 
-- Runs TinyTuya 1.20.0.
+- Runs TinyTuya 1.21.2.
 - Supports Home Assistant OS `amd64` and `aarch64` systems.
 - Uses host networking so TinyTuya can see Tuya devices on the local LAN when performing local discovery/polling.
 - Stores TinyTuya output in the app's persistent `/data` directory.
@@ -42,7 +42,7 @@ At the terminal prompt run:
 python -m tinytuya wizard
 ```
 
-The wizard will prompt for the Tuya IoT credentials and walk through retrieving cloud and local device information.
+The wizard will prompt for a Tuya developer project's API key and secret and walk through retrieving cloud and local device information.
 
 The resulting TinyTuya files are stored in `/data` and survive an app restart.
 
