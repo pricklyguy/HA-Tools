@@ -7,7 +7,7 @@
 - Retained branch's TinyTuya 1.21.2 pin.
 - DEV.1: LAN discovery, menu, wizard launch, cleanup and Ingress tested on amd64 HA OS.
 - DEV.2: Fix snapshot protocol field, blank device names, build formatting and discovery guidance.
-- DEV.2 regression tests passed on AMD64. Actual cloud key retrieval and ARM64 runtime testing not repeated.
+- DEV.2 regression tests passed on AMD64. Production cloud local-key retrieval passed for all but two unidentified devices. ARM64 runtime testing remains outstanding.
 - Release build identity reports runtime version, build timestamp and source checksums; unavailable Git metadata is explicitly identified.
 
 ## 1.0.1
