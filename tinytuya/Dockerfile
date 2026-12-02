@@ -25,6 +25,8 @@ RUN printf 'TinyTuya Utility %s\nArchitecture: %s\nBuilt at: %s\n' "$BUILD_VERSI
   && printf 'Menu source checksum: ' >> /etc/tinytuya-build \
   && sha256sum /opt/tinytuya/menu.py >> /etc/tinytuya-build
 COPY nginx.conf /etc/nginx/http.d/default.conf
+RUN printf 'Mode: %s\nGit metadata: not supplied by Supervisor build\n' "$(case "$BUILD_VERSION" in *-dev*) echo DEV;; *) echo Release;; esac)" >> /etc/tinytuya-build \
+  && sha256sum /run.sh /etc/nginx/http.d/default.conf >> /etc/tinytuya-build
 
 RUN chmod +x /run.sh \
   && mkdir -p /data
