@@ -20,7 +20,9 @@ RUN \
   && ln -sf /usr/bin/python3 /usr/bin/python
 
 COPY run.sh /run.sh
-COPY motd.txt /etc/tinytuya-motd
+COPY menu.py /opt/tinytuya/menu.py
+RUN printf 'TinyTuya Utility %s\\nArchitecture: %s\\nBuilt at: %s\\n' "$BUILD_VERSION" "$BUILD_ARCH" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > /etc/tinytuya-build \
+  && sha256sum /opt/tinytuya/menu.py >> /etc/tinytuya-build
 COPY nginx.conf /etc/nginx/http.d/default.conf
 
 RUN chmod +x /run.sh \
